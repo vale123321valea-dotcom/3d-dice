@@ -1,0 +1,57 @@
+/* 掷骰子动画弹出层 */
+#dice-canvas-container {
+    display: none;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 99999;
+    background: rgba(15, 15, 15, 0.95);
+    border: 2px solid #8b0000;
+    border-radius: 10px;
+    padding: 40px 60px;
+    text-align: center;
+    color: #eeeeee;
+    font-family: 'Courier New', Courier, monospace;
+    box-shadow: 0 0 35px rgba(139, 0, 0, 0.5);
+}
+
+.dice-rolling-text {
+    font-size: 24px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    animation: pulse 0.6s infinite alternate;
+}
+
+@keyframes pulse {
+    from { opacity: 0.5; text-shadow: 0 0 5px #8b0000; }
+    to { opacity: 1; text-shadow: 0 0 20px #ff0000; }
+}
+
+/* 右下角悬浮骰子按钮 */
+#st-floating-dice-btn {
+    position: fixed;
+    bottom: 120px; /* 距离底部有一定距离，避开酒馆的聊天输入框 */
+    right: 20px;
+    width: 55px;
+    height: 55px;
+    background: rgba(30, 30, 30, 0.85);
+    border: 2px solid #8b0000;
+    border-radius: 50%;
+    font-size: 32px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    z-index: 90000;
+    box-shadow: 0 0 15px rgba(139, 0, 0, 0.5);
+    transition: all 0.2s ease;
+    user-select: none; /* 防止手机长按选中 */
+}
+
+/* 按钮点击时的动态效果 */
+#st-floating-dice-btn:active {
+    transform: scale(0.9) rotate(15deg);
+    background: rgba(80, 20, 20, 0.95);
+    box-shadow: 0 0 25px rgba(255, 0, 0, 0.8);
+}
